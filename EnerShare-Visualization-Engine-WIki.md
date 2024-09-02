@@ -17,6 +17,8 @@ Superset supports a wide range of databases, including MySQL, PostgreSQL, Oracle
 3. Click on the "+DATABASE" button.
 4. Enter the connection details such as database type, hostname, username, and password.
 
+![image](https://github.com/user-attachments/assets/ad20624f-54db-4213-a340-8b3256821d7e)
+
 #### File Uploading
 
 Files can be uploaded into VE via the web interface or REST API:
@@ -28,6 +30,8 @@ For API-based uploads:
 - Use the REST API endpoint developed with FAST API.
 - Specify the file and target table name. If the table does not exist, it will be created; otherwise, data will be stored in the existing table.
 
+![image](https://github.com/user-attachments/assets/f07ea325-936a-422d-a630-737d54bc9e6c)
+
 #### Dashboard Creation
 
 To create a new dashboard in Apache Superset:
@@ -35,6 +39,8 @@ To create a new dashboard in Apache Superset:
 1. Navigate to the “Dashboards” page.
 2. Click on the “+ DASHBOARD” button.
 3. Edit the dashboard name and add or create charts.
+
+![image](https://github.com/user-attachments/assets/aaed6a3f-1da2-4db3-b33d-a11c5a9e4f73)
 
 #### User and Role Management
 
