@@ -59,7 +59,7 @@ For ENERSHARE pilots and stakeholders, a Data Space connection implementation is
 
 ---
 
-## 2. Embedding Apache Superset Dashboards in React Apps
+## 2. Deploying & Embedding Apache Superset Dashboards in React Apps
 
 This section provides a guide for embedding Apache Superset dashboards into React applications.
 
