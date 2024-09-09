@@ -250,7 +250,7 @@ return (
 
 ## 3. Deploying Apache Superset over HTTPS using NGINX Proxy Manager
 #### **Prerequisites**:   
-**Apache Superset** muste be already deployed on a Virtual Machine (Section 2).  
+**Apache Superset** must be already deployed on a Virtual Machine (Section 2).  
 Following, a sub-domain (e.g., visualizations.your-domain.com) must be created in the Virtual Machine. 
 
 ### Step 1: Deploy NGINX Proxy Manager on your Virtual Machine
