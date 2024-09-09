@@ -247,3 +247,51 @@ return (
     </div>
 );
 ```
+
+## 3. Deploying Apache Superset over HTTPS using NGINX Proxy Manager
+#### **Prerequisites**:   
+**Apache Superset** muste be already deployed on a Virtual Machine (Section 2).  
+Following, a sub-domain (e.g., visualizations.your-domain.com) must be created in the Virtual Machine. 
+
+### Step 1: Deploy NGINX Proxy Manager on your Virtual Machine
+To do so, the docker-compose.yml file is the following: 
+```yaml
+version: '3.8'
+services:
+  app:
+    image: 'jc21/nginx-proxy-manager:latest'
+    restart: unless-stopped
+    ports:
+      - '80:80'   # Public HTTP Port
+      - '443:443' # Public HTTPS Port
+      - '81:81'   # Admin Web Port
+
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+```
+
+### Step 2
+Open the NGINX Proxy Manager on http://your-domain:81.  
+Follow the instructions [here](https://nginxproxymanager.com/guide/#quick-setup) (step 4 and below) to initialize your account.
+
+### Step 3
+
+Navigate to **_SSL Certificates_** >> **_Let's Encrypt_** and create a certificate a new certificate for your subdomain, like in the following image:  
+![1](https://github.com/user-attachments/assets/d019c520-ac68-4af3-b550-15df6f8e5b28)
+
+#### Step 4
+Navigate to **_Hosts_** >> **_Proxy Hosts_** and add a new one.
+- **Domain names**: Your subdomain for Apache Superset.
+- **Forward Hostname / IP**: The name of the Keycloak container
+- **Forward Port**: 8088 (default exported port by Apache Superset)
+
+The image below, show the other options that should be entered.  
+![2](https://github.com/user-attachments/assets/ff1e9857-e47b-4616-86a7-04c2c92842ed)
+
+In the SSL Certificate field, choose the certificate you created above (**below an example, existing certificate is selected**).
+![3](https://github.com/user-attachments/assets/501ac71f-a085-4dbe-8d3a-a821163bbd29)
+
+### The end
+🎉 Apache Superset runs in https://your-subdomain!
+
