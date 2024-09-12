@@ -310,13 +310,13 @@ The files for the platform logo and favicon must be placed in `/static/assets/im
 In order for the changes to take place, after running the containers, the following commands must be executed.
 
 ```bash
-sudo docker cp superset-frontend/src/assets/images/<Your Logo Filename> superset_app_new:/app/superset/static/assets/images/
+docker cp superset-frontend/src/assets/images/<Your Logo Filename> superset_app_new:/app/superset/static/assets/images/
 ```
 
 &
 
 ```bash
-sudo docker cp superset-frontend/src/assets/images/<Your Favicon Filename> superset_app_new:/app/superset/static/assets/images/
+docker cp superset-frontend/src/assets/images/<Your Favicon Filename> superset_app_new:/app/superset/static/assets/images/
 ```
 
 Finally, restart the containers.
