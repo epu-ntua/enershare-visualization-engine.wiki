@@ -295,3 +295,28 @@ In the SSL Certificate field, choose the certificate you created above (**below 
 ### The end
 🎉 Apache Superset runs in https://your-subdomain!
 
+## 4. Configuring Main Logo, Favicon & Platform name 
+In `superset\docker\pythonpath_dev\superset_config.py`, add the following configurations:
+
+```python
+APP_NAME = '<Your Platform Name>'
+APP_ICON = '/static/assets/images/<Your Logo Filename>'
+LOGO_TOOLTIP = "<Your Platform Name Tooltip>"
+LOGO_RIGHT_TEXT = "<Your Logo Right Text>"
+FAVICONS = [{"href": "/static/assets/images/<Your Favicon Filename>"}]
+```
+
+The files for the platform logo and favicon must be placed in `/static/assets/images/`.
+In order for the changes to take place, after running the containers, the following commands must be executed.
+
+```bash
+sudo docker cp superset-frontend/src/assets/images/<Your Logo Filename> superset_app_new:/app/superset/static/assets/images/
+```
+
+&
+
+```bash
+sudo docker cp superset-frontend/src/assets/images/<Your Favicon Filename> superset_app_new:/app/superset/static/assets/images/
+```
+
+Finally, restart the containers.
